@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تماشای بازی</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+
+<body>
+
+
+<header>
+
+    <h1>اسپورتا</h1>
+
+    <nav>
+        <a href="index.html">خانه</a>
+        <a href="news.html">اخبار</a>
+        <a href="live.html">پخش زنده</a>
+        <a href="table.html">جدول</a>
+        <a href="login.html">ورود / ثبت نام</a>
+    </nav>
+
+</header>
+
+
+
+<main>
+
+
+<section class="watch">
+
+
+    <h2>پخش زنده مسابقه</h2>
+
+
+    <div class="video-box">
+
+        <p>ویدیو پخش اینجا قرار می‌گیرد</p>
+
+    </div>
+
+
+    <h3>Manchester City VS Liverpool</h3>
+
+
+    <p>
+        کیفیت پخش: HD
+    </p>
+
+
+</section>
+
+
+</main>
+
+
+<script>
+
+let params = new URLSearchParams(window.location.search);
+
+let match = params.get("match");
+
+
+let title = document.querySelector(".watch h3");
+
+
+if(match === "city-liverpool") {
+
+    title.innerHTML = "Manchester City VS Liverpool";
+
+}
+
+
+if(match === "real-barca") {
+
+    title.innerHTML = "Real Madrid VS Barcelona";
+
+}
+
+
+</script>
+
+
+</body>
+</html>
