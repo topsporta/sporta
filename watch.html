@@ -2,88 +2,290 @@
 <html lang="fa" dir="rtl">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>تماشای بازی</title>
-    <link rel="stylesheet" href="style.css">
-</head>
 
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>تماشای بازی | اسپورتا</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
 
 <body>
 
 
 <header>
 
-    <h1>اسپورتا</h1>
+    <div class="logo">
+
+        <a href="index.html">
+
+            <span>اسپورتا</span>
+
+        </a>
+
+    </div>
+
 
     <nav>
+
         <a href="index.html">خانه</a>
         <a href="news.html">اخبار</a>
-        <a href="live.html">پخش زنده</a>
+        <a href="live.html">نتایج زنده</a>
         <a href="table.html">جدول</a>
         <a href="login.html">ورود / ثبت نام</a>
+
     </nav>
 
 </header>
 
 
 
-<main>
+<main class="watch-page">
 
 
-<section class="watch">
+    <!-- =========================
+         PLAYER
+    ========================== -->
+
+    <section class="watch-player-section">
 
 
-    <h2>پخش زنده مسابقه</h2>
+        <div class="watch-player">
 
 
-    <div class="video-box">
+            <!--
+                بعداً فقط یک منبع رسمی
+                داخل این قسمت قرار می‌گیرد.
+            -->
 
-        <p>ویدیو پخش اینجا قرار می‌گیرد</p>
+            <div
+                id="playerPlaceholder"
+                class="player-placeholder"
+            >
+
+                <div class="player-icon">
+                    ▶
+                </div>
+
+
+                <h2>
+                    پخش بازی
+                </h2>
+
+
+                <p>
+                    پخش رسمی این مسابقه
+                    در صورت در دسترس بودن
+                    از این قسمت نمایش داده می‌شود.
+                </p>
+
+
+                <button
+                    id="officialLinkButton"
+                    class="official-link-button"
+                    type="button"
+                    style="display:none;"
+                >
+                    مشاهده پخش رسمی
+                </button>
+
+            </div>
+
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- =========================
+         MATCH INFORMATION
+    ========================== -->
+
+    <section class="watch-match-info">
+
+
+        <div class="watch-league"
+             id="watchLeague">
+
+            در حال دریافت اطلاعات...
+
+        </div>
+
+
+        <div class="watch-teams">
+
+
+            <div class="watch-team">
+
+                <img
+                    id="homeTeamLogo"
+                    src=""
+                    alt=""
+                >
+
+                <h2 id="homeTeamName">
+                    میزبان
+                </h2>
+
+            </div>
+
+
+
+            <div class="watch-score-box">
+
+
+                <div
+                    id="watchStatus"
+                    class="watch-status"
+                >
+                    -
+                </div>
+
+
+                <div class="watch-score">
+
+                    <span id="homeScore">
+                        -
+                    </span>
+
+
+                    <b>
+                        :
+                    </b>
+
+
+                    <span id="awayScore">
+                        -
+                    </span>
+
+                </div>
+
+
+                <div
+                    id="watchTime"
+                    class="watch-time"
+                >
+                    -
+                </div>
+
+
+            </div>
+
+
+
+            <div class="watch-team">
+
+                <img
+                    id="awayTeamLogo"
+                    src=""
+                    alt=""
+                >
+
+                <h2 id="awayTeamName">
+                    مهمان
+                </h2>
+
+            </div>
+
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- =========================
+         EXTRA INFORMATION
+    ========================== -->
+
+    <section class="watch-extra">
+
+
+        <div class="watch-info-card">
+
+            <span>
+                🏆 رقابت
+            </span>
+
+            <strong id="infoLeague">
+                -
+            </strong>
+
+        </div>
+
+
+        <div class="watch-info-card">
+
+            <span>
+                📍 کشور
+            </span>
+
+            <strong id="infoCountry">
+                -
+            </strong>
+
+        </div>
+
+
+        <div class="watch-info-card">
+
+            <span>
+                🕐 شروع
+            </span>
+
+            <strong id="infoTime">
+                -
+            </strong>
+
+        </div>
+
+
+        <div class="watch-info-card">
+
+            <span>
+                📺 وضعیت پخش
+            </span>
+
+            <strong id="infoBroadcast">
+                منبع رسمی در دسترس نیست
+            </strong>
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- =========================
+         BACK
+    ========================== -->
+
+    <div class="watch-back">
+
+        <a href="live.html">
+            ← بازگشت به بازی‌ها
+        </a>
 
     </div>
-
-
-    <h3>Manchester City VS Liverpool</h3>
-
-
-    <p>
-        کیفیت پخش: HD
-    </p>
-
-
-</section>
 
 
 </main>
 
 
-<script>
 
-let params = new URLSearchParams(window.location.search);
-
-let match = params.get("match");
-
-
-let title = document.querySelector(".watch h3");
-
-
-if(match === "city-liverpool") {
-
-    title.innerHTML = "Manchester City VS Liverpool";
-
-}
-
-
-if(match === "real-barca") {
-
-    title.innerHTML = "Real Madrid VS Barcelona";
-
-}
-
-
-</script>
+<script src="./watch.js"></script>
 
 
 </body>
+
 </html>

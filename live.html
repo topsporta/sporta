@@ -2,83 +2,308 @@
 <html lang="fa" dir="rtl">
 
 <head>
+
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>پخش زنده</title>
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>بازی‌ها | اسپورتا</title>
+
     <link rel="stylesheet" href="style.css">
+
 </head>
 
 <body>
 
-    <header>
-        <h1>اسپورتا</h1>
 
-        <nav>
-            <a href="index.html">خانه</a>
-            <a href="news.html">اخبار</a>
-            <a href="live.html">پخش زنده</a>
-            <a href="table.html">جدول</a>
-            <a href="login.html">ورود / ثبت نام</a>
-        </nav>
-    </header>
+<header>
 
+    <div class="logo">
 
-    <main>
+        <a href="index.html">
 
-        <section class="hero">
-            <h2>پخش زنده مسابقات</h2>
-            <p>بازی‌های در حال پخش و برنامه امروز</p>
-        </section>
+            <span>اسپورتا</span>
 
-        <section class="live-games">
+        </a>
 
-    <h2>بازی‌های امروز</h2>
+    </div>
 
 
-    <div class="live-container">
+    <nav>
+
+        <a href="index.html">خانه</a>
+        <a href="news.html">اخبار</a>
+        <a href="live.html">نتایج زنده</a>
+        <a href="table.html">جدول</a>
+        <a href="login.html">ورود / ثبت نام</a>
+
+    </nav>
+
+</header>
 
 
-        <div class="live-card">
 
-            <span class="live-badge">🔴 LIVE</span>
+<main class="live-page">
 
-            <h3>Manchester City</h3>
 
-            <p>VS</p>
+    <!-- =========================
+         HERO
+    ========================== -->
 
-            <h3>Liverpool</h3>
+    <section class="live-hero">
 
-            <p>شروع: 20:30</p>
+        <h1>
+            نتایج و برنامه بازی‌ها
+        </h1>
 
-            <a href="watch.html?match=city-liverpool">مشاهده پخش</a>
+        <p>
+            بازی‌های منتخب فوتبال ایران، آسیا، اروپا و مسابقات ملی
+        </p>
+
+    </section>
+
+
+
+    <!-- =========================
+         DATE NAVIGATION
+    ========================== -->
+
+    <section class="date-section">
+
+        <div class="date-title">
+
+            <h2>
+                روز مسابقات
+            </h2>
+
+            <p>
+                دیروز، امروز و فردا
+            </p>
+
+        </div>
+
+
+        <div
+            id="dateNavigation"
+            class="date-navigation"
+        >
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================
+         FILTERS
+    ========================== -->
+
+    <section class="live-filter-area">
+
+
+        <!-- CATEGORY -->
+
+        <div class="live-filter-group">
+
+            <button
+                class="league-filter active"
+                data-league-filter="all"
+                type="button"
+            >
+                همه
+            </button>
+
+
+            <button
+                class="league-filter"
+                data-league-filter="asia"
+                type="button"
+            >
+                🌏 آسیا
+            </button>
+
+
+            <button
+                class="league-filter"
+                data-league-filter="europe"
+                type="button"
+            >
+                🇪🇺 اروپا
+            </button>
+
+
+            <button
+                class="league-filter"
+                data-league-filter="national"
+                type="button"
+            >
+                🌍 ملی
+            </button>
 
         </div>
 
 
 
-        <div class="live-card">
+        <!-- STATUS -->
 
-            <span class="live-badge">⏰ نزدیک</span>
+        <div class="live-filter-group">
 
-            <h3>Real Madrid</h3>
+            <button
+                class="status-filter active"
+                data-status-filter="all"
+                type="button"
+            >
+                همه وضعیت‌ها
+            </button>
 
-            <p>VS</p>
 
-            <h3>Barcelona</h3>
+            <button
+                class="status-filter"
+                data-status-filter="live"
+                type="button"
+            >
+                🔴 در حال برگزاری
+            </button>
 
-            <p>شروع: 22:00</p>
 
-            <a href="watch.html?match=real-barca">مشاهده پخش</a>
+            <button
+                class="status-filter"
+                data-status-filter="upcoming"
+                type="button"
+            >
+                🕐 پیش‌رو
+            </button>
+
+
+            <button
+                class="status-filter"
+                data-status-filter="finished"
+                type="button"
+            >
+                ✅ پایان‌یافته
+            </button>
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- =========================
+         MATCHES
+    ========================== -->
+
+    <section class="live-games">
+
+
+        <div class="live-section-header">
+
+
+            <div>
+
+                <h2 id="selectedDateTitle">
+                    بازی‌های امروز
+                </h2>
+
+
+                <p id="liveDate">
+                    در حال دریافت بازی‌ها...
+                </p>
+
+            </div>
+
+
+            <button
+                id="refreshMatches"
+                class="refresh-matches"
+                type="button"
+            >
+                🔄 به‌روزرسانی
+            </button>
+
+
+        </div>
+
+
+
+        <div
+            id="liveContainer"
+            class="live-container"
+        >
+
+            <div class="live-loading">
+
+                در حال دریافت بازی‌ها...
+
+            </div>
+
+        </div>
+
+
+    </section>
+
+
+</main>
+
+
+
+<!-- =========================
+     MATCH DETAILS MODAL
+========================== -->
+
+<div
+    id="matchDetailsOverlay"
+    class="match-details-overlay"
+>
+
+    <div
+        class="match-details-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="detailsTitle"
+    >
+
+
+        <div class="match-details-header">
+
+            <h2 id="detailsTitle">
+                جزئیات بازی
+            </h2>
+
+
+            <button
+                id="closeDetails"
+                class="close-details"
+                type="button"
+                aria-label="بستن"
+            >
+                ×
+            </button>
+
+        </div>
+
+
+        <div
+            id="matchDetailsContent"
+            class="match-details-content"
+        >
 
         </div>
 
 
     </div>
 
-</section>
+</div>
 
-    </main>
+
+
+<script src="./live.js"></script>
 
 
 </body>
+
 </html>

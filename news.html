@@ -2,98 +2,342 @@
 <html lang="fa" dir="rtl">
 
 <head>
+
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>اخبار</title>
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>اخبار | اسپورتا</title>
+
     <link rel="stylesheet" href="style.css">
+
 </head>
 
 <body>
 
+
 <header>
-    <h1>اسپورتا</h1>
+
+    <div class="logo">
+
+        <a href="index.html">
+
+            <span>اسپورتا</span>
+
+        </a>
+
+    </div>
+
 
     <nav>
+
         <a href="index.html">خانه</a>
+
         <a href="news.html">اخبار</a>
-        <a href="live.html">پخش زنده</a>
+
+        <a href="live.html">نتایج زنده</a>
+
+        <a href="stream.html">پخش زنده</a>
+
         <a href="table.html">جدول</a>
+
         <a href="login.html">ورود / ثبت نام</a>
+
     </nav>
+
 </header>
 
 
-<main>
 
-<section class="hero">
-    <h2>آخرین اخبار ورزشی</h2>
-    <p>تمام اخبار دنیای ورزش</p>
-</section>
-
-<section class="news">
-
-    <h2>جدیدترین خبرها</h2>
-
-    <div class="news-container">
+<main class="news-page">
 
 
-        <article class="card">
+    <!-- =========================
+         NEWS TABS
+    ========================== -->
 
-            <img src="https://images.unsplash.com/photo-1579952363873-27d3bfad9b0c">
+    <div class="news-tabs">
 
-            <h3>خبر اول فوتبال</h3>
 
-            <p>
-                خلاصه‌ای از مهم‌ترین اتفاقات فوتبال جهان.
-            </p>
+        <div
+            class="news-tab active"
+            data-section="latest"
+            tabindex="0"
+        >
 
-            <a href="#">
-                ادامه مطلب
-            </a>
+            <div class="tab-icon">
+                📰
+            </div>
 
-        </article>
+            <span>
+                جدیدترین اخبار
+            </span>
+
+        </div>
 
 
 
-        <article class="card">
+        <div
+            class="news-tab"
+            data-section="world"
+            tabindex="0"
+        >
 
-            <img src="https://images.unsplash.com/photo-1526232761682-d26e03ac148e">
+            <div class="tab-icon">
+                🌍
+            </div>
 
-            <h3>خبر دوم ورزشی</h3>
+            <span>
+                جدید ترین تحولات ورزشی جهان
+            </span>
 
-            <p>
-                جدیدترین نتایج و حواشی مسابقات.
-            </p>
-
-            <a href="#">
-                ادامه مطلب
-            </a>
-
-        </article>
+        </div>
 
 
 
-        <article class="card">
+        <div
+            class="news-tab"
+            data-section="exclusive"
+            tabindex="0"
+        >
 
-            <h3>خبر سوم</h3>
+            <div class="tab-icon">
+                ⭐
+            </div>
 
-            <p>
-                اخبار نقل و انتقالات و اتفاقات مهم.
-            </p>
+            <span>
+                اختصاصی اسپورتا
+            </span>
 
-            <a href="#">
-                ادامه مطلب
-            </a>
+        </div>
 
-        </article>
+
+
+        <div
+            class="news-tab"
+            data-section="iran"
+            tabindex="0"
+        >
+
+            <div class="tab-icon">
+                🇮🇷
+            </div>
+
+            <span>
+                اخبار فوتبال ایران
+            </span>
+
+        </div>
 
 
     </div>
 
-</section>
+
+
+    <!-- =========================
+         NEWS CONTENT
+    ========================== -->
+
+    <section class="news-content">
+
+
+        <!-- =========================
+             LATEST NEWS
+        ========================== -->
+
+        <div
+            class="news-panel active"
+            id="latest"
+        >
+
+            <div class="panel-header">
+
+                <h1>
+                    جدیدترین اخبار
+                </h1>
+
+                <p>
+                    آخرین اخبار ورزشی از پارسیک
+                </p>
+
+            </div>
+
+
+
+            <div
+                class="parseek-box"
+                id="parseekNews"
+                dir="rtl"
+            >
+
+                <script
+                    type="text/javascript"
+                    src="https://www.parseek.com/Javascript/?items=30&type=SPORT&bullet=true&source=true">
+                </script>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =========================
+             WORLD NEWS
+        ========================== -->
+
+        <div
+            class="news-panel"
+            id="world"
+        >
+
+            <div class="panel-header">
+
+                <h1>
+                    اخبار جهان فوتبال
+                </h1>
+
+                <p>
+                    جدیدترین تحولات فوتبال جهان
+                </p>
+
+            </div>
+
+
+
+            <div
+                class="news-container"
+                id="worldNews"
+            >
+
+                <div class="empty-news">
+
+                    در حال دریافت اخبار جهان...
+
+                </div>
+
+            </div>
+
+
+
+            <!-- LOAD MORE -->
+
+            <button
+                id="loadMoreNews"
+                type="button"
+            >
+                نمایش اخبار بیشتر
+            </button>
+
+        </div>
+
+
+
+        <!-- =========================
+             EXCLUSIVE NEWS
+        ========================== -->
+
+        <div
+            class="news-panel"
+            id="exclusive"
+        >
+
+            <div class="panel-header">
+
+                <h1>
+                    اختصاصی اسپورتا
+                </h1>
+
+                <p>
+                    خبرهای اختصاصی سایت اسپورتا
+                </p>
+
+            </div>
+
+
+
+            <div
+                class="news-container"
+                id="exclusiveNews"
+            >
+
+                <article class="card">
+
+                    <div class="exclusive-icon">
+                        ⭐
+                    </div>
+
+
+                    <h3>
+                        اخبار اختصاصی اسپورتا
+                    </h3>
+
+
+                    <p>
+                        خبرهای اختصاصی خودمان را
+                        در این قسمت منتشر می‌کنیم.
+                    </p>
+
+                </article>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =========================
+             IRAN NEWS
+        ========================== -->
+
+        <div
+            class="news-panel"
+            id="iran"
+        >
+
+            <div class="panel-header">
+
+                <h1>
+                    اخبار فوتبال ایران
+                </h1>
+
+                <p>
+                    جدیدترین اخبار فوتبال ایران
+                </p>
+
+            </div>
+
+
+
+            <div
+                class="news-container"
+                id="iranNews"
+            >
+
+                <div class="empty-news">
+
+                    API اخبار فوتبال ایران
+                    هنوز متصل نشده است.
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+    </section>
+
 
 </main>
 
 
+
+<script src="./news.js"></script>
+
+
 </body>
+
 </html>
