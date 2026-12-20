@@ -1,0 +1,428 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>برای قلب قشنگ سما 💙</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+    --blue: #8bcaff;
+    --light: #e8f5ff;
+    --navy: #07152d;
+    --glass: rgba(255,255,255,.07);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Vazirmatn', sans-serif;
+    background:
+        radial-gradient(ellipse at 50% 0%, #214c7c 0%, transparent 55%),
+        linear-gradient(145deg, #07152d, #0b2344, #040b19);
+    color: var(--light);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* ستاره های پس زمینه */
+
+.stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.star {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    background: #d7edff;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #8bcaff;
+    animation: twinkle 3s infinite alternate;
+}
+
+@keyframes twinkle {
+    from {opacity: .2; transform: scale(.7);}
+    to {opacity: 1; transform: scale(1.5);}
+}
+
+/* صفحه اصلی */
+
+.container {
+    position: relative;
+    z-index: 2;
+    width: min(720px, 92%);
+    margin: auto;
+    padding: 55px 0;
+    text-align: center;
+}
+
+.flower {
+    font-size: 65px;
+    margin-bottom: 15px;
+    filter: drop-shadow(0 0 20px #6ab8ff);
+    animation: floating 4s ease-in-out infinite;
+}
+
+@keyframes floating {
+    0%,100% {transform: translateY(0);}
+    50% {transform: translateY(-12px);}
+}
+
+.tag {
+    color: #9dcfff;
+    font-size: 13px;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+h1 {
+    font-size: clamp(28px, 6vw, 43px);
+    font-weight: 800;
+    line-height: 1.7;
+    background: linear-gradient(90deg, #d9efff, #80c4ff, #ffffff);
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.subtitle {
+    font-size: 14px;
+    color: #b7cde4;
+    line-height: 2.2;
+    margin-top: 10px;
+}
+
+/* کارت اصلی */
+
+.main-card {
+    margin-top: 35px;
+    padding: 35px 25px;
+    border: 1px solid rgba(151,205,255,.2);
+    border-radius: 27px;
+    background: var(--glass);
+    backdrop-filter: blur(15px);
+    box-shadow: 0 20px 70px rgba(0,0,0,.3);
+}
+
+.intro {
+    font-size: 17px;
+    line-height: 2.5;
+    color: #e5f3ff;
+    margin-bottom: 25px;
+}
+
+/* دکمه ها */
+
+button {
+    font-family: inherit;
+    border: none;
+    cursor: pointer;
+    padding: 14px 30px;
+    border-radius: 50px;
+    font-size: 15px;
+    font-weight: 700;
+    color: #08203c;
+    background: linear-gradient(135deg,#c1e4ff,#6bb5f7);
+    box-shadow: 0 8px 30px rgba(91,172,244,.25);
+    transition: .3s;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 35px rgba(91,172,244,.4);
+}
+
+button:active {
+    transform: scale(.97);
+}
+
+/* پاکت نامه */
+
+.envelope {
+    font-size: 85px;
+    margin: 20px 0;
+    cursor: pointer;
+    transition: .4s;
+}
+
+.envelope:hover {
+    transform: scale(1.1) rotate(-5deg);
+}
+
+/* نامه */
+
+.letter {
+    display: none;
+    text-align: right;
+    margin-top: 30px;
+    padding: 28px 23px;
+    border-radius: 22px;
+    background: linear-gradient(145deg,rgba(18,49,82,.85),rgba(7,23,44,.95));
+    border: 1px solid rgba(143,202,255,.25);
+    box-shadow: 0 10px 40px rgba(0,0,0,.2);
+    animation: reveal 1s ease;
+}
+
+@keyframes reveal {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.letter-title {
+    text-align: center;
+    font-size: 22px;
+    color: #a9d8ff;
+    margin-bottom: 25px;
+}
+
+.letter p {
+    font-size: 15px;
+    line-height: 2.7;
+    color: #e5f1ff;
+    margin-bottom: 18px;
+}
+
+.poem {
+    text-align: center;
+    padding: 20px 10px;
+    margin: 25px 0;
+    border-top: 1px solid rgba(145,201,255,.2);
+    border-bottom: 1px solid rgba(145,201,255,.2);
+    color: #b7dcff;
+    font-size: 16px;
+    line-height: 2.7;
+    font-weight: 600;
+}
+
+.signature {
+    text-align: left;
+    color: #a8d7ff;
+    font-size: 17px;
+    font-weight: 700;
+    margin-top: 25px;
+}
+
+/* پایان */
+
+.footer {
+    margin-top: 35px;
+    color: #91acc9;
+    font-size: 12px;
+}
+
+.heart {
+    color: #9bcfff;
+    animation: pulse 1.5s infinite;
+    display: inline-block;
+}
+
+@keyframes pulse {
+    50% {transform: scale(1.3);}
+}
+
+/* قلب های شناور */
+
+.floating-heart {
+    position: fixed;
+    bottom: -30px;
+    color: #91caff;
+    opacity: .7;
+    pointer-events: none;
+    animation: rise 7s linear forwards;
+    z-index: 1;
+}
+
+@keyframes rise {
+    to {
+        transform: translateY(-110vh) rotate(30deg);
+        opacity: 0;
+    }
+}
+
+@media(max-width:500px) {
+    .container {padding-top: 35px;}
+    .main-card {padding: 25px 17px;}
+    .letter {padding: 23px 17px;}
+    .letter p {font-size: 14px;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars" id="stars"></div>
+
+<div class="container">
+
+    <div class="flower">🪻</div>
+
+    <div class="tag">A LITTLE SURPRISE FOR YOU</div>
+
+    <h1>برای قلب قشنگ تو</h1>
+
+    <p class="subtitle">
+        یه گوشه از این دنیا هست که همیشه<br>
+        برای لبخند تو جا داره...پس لبخند بزن که دنیا به اون خنده های قشنگت نیاز داره
+    </p>
+
+    <div class="main-card">
+
+        <p class="intro">
+            سما جان، یه چیزی هست که دلم می‌خواد
+            خودت بخونیش... 💙
+        </p>
+
+        <div class="envelope" id="envelope" onclick="openLetter()">
+            💌
+        </div>
+
+        <button id="openBtn" onclick="openLetter()">
+            میشه با دستای قشنگت بزنی تا باز شه؟
+        </button>
+
+        <div class="letter" id="letter">
+
+            <div class="letter-title">
+               یه چند دقیقه میخوام وقتتو بگیرم 
+            </div>
+
+            <p>
+                سما جان، یه نفر اینجاست که دلش نمی‌خواد حتی
+                برای چند دقیقه هم غصه مهمون قلب قشنگت باشه... و متاسفانه کاری از این آدم احمق جز درست کردن لینک بر نمیاد
+            </p>
+
+            <p>
+                یه نفر که دلش می‌خواد همیشه لبخند رو صورتت ببینه
+                و وقتی خسته‌ای، وقتی دلت گرفته و حتی وقتی حوصله
+                هیچ‌چیزی رو نداری، بدونی که هنوز کلی دلیل
+                برای لبخند زدن داری.
+            </p>
+
+            <p>
+                الهی من قربون اون قلب مهربونت برم، آخه چرا باید
+                همچین دل قشنگی به خاطر یه اتفاق این‌قدر غصه بخوره؟
+                تو خیلی بیشتر از چیزی که فکر می‌کنی دوست‌داشتنی
+                و ارزشمندی. اصلاً نمی‌خوام حتی برای یه لحظه هم
+                فکر کنی چون یه عده یادت نکردن، چیزی از تو کم شده.
+            </p>
+
+            <p>
+                قشنگم، تو قرار نیست همیشه توی جمعی باشی تا بودنت
+                به چشم بیاد. فقط و فقط تو به‌تنهایی به اندازه
+                یه دنیا قشنگی داری و اصلا ناراحت کار هایی که این آدمایی که چشم دیدن موفقیت و درخشش تو رو ندارن نباش..
+            </p>
+
+            <p>
+                و در آخر، یادت نره که یه نفر اینجاست که از ته دل
+                براش مهمی، و اصلا دوست نداره اون قلب کوچولوی مهربونت غضه بخوره خب؟ و هیچ‌وقت قرار نیست تو رو فراموش کنه چون هیچکس براش مثل سما نمیشه:
+            </p>
+
+            <div class="poem">
+                فراموشت نخواهم کرد تا جان در بدن دارم<br>
+                اگر دیدی فراموشی بدان تن در کفن دارم
+            </div>
+
+            <p>
+                حالا یه لبخند کوچولو بزن خانم دکتر،
+                این دنیا هنوز کلی اتفاق قشنگ برای تو کنار گذاشته...
+                💙
+            </p>
+
+            <div class="signature">
+                از طرف محمد 💙
+            </div>
+
+        </div>
+    </div>
+
+    <div class="footer">
+        <span class="heart">♥</span>
+    </div>
+
+</div>
+
+<script>
+
+// ساخت ستاره ها
+const stars = document.getElementById("stars");
+
+for(let i = 0; i < 75; i++) {
+    const star = document.createElement("span");
+    star.className = "star";
+
+    star.style.left = Math.random() * 100 + "%";
+    star.style.top = Math.random() * 100 + "%";
+    star.style.animationDelay = Math.random() * 3 + "s";
+
+    stars.appendChild(star);
+}
+
+// باز کردن نامه
+function openLetter() {
+
+    const letter = document.getElementById("letter");
+    const btn = document.getElementById("openBtn");
+    const envelope = document.getElementById("envelope");
+
+    if(letter.style.display === "block") return;
+
+    letter.style.display = "block";
+
+    btn.textContent = "دلی برای شما💙";
+    btn.disabled = true;
+
+    envelope.textContent = "💙";
+
+    letter.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+
+    createHearts();
+}
+
+// قلب های شناور
+function createHearts() {
+
+    for(let i = 0; i < 18; i++) {
+
+        setTimeout(() => {
+
+            const heart = document.createElement("div");
+
+            heart.className = "floating-heart";
+            heart.textContent = "♥";
+
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.fontSize = (12 + Math.random() * 18) + "px";
+
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 7000);
+
+        }, i * 180);
+    }
+}
+
+</script>
+
+</body>
+</html>
