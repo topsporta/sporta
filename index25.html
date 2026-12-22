@@ -5,257 +5,618 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>نبرد ذهن‌ها</title>
+
 <style>
 *{box-sizing:border-box}
+
 body{
- margin:0;min-height:100vh;padding:20px;
- display:flex;align-items:center;justify-content:center;
- background:radial-gradient(circle at top,#26365e,#090e1d 65%);
- color:white;font-family:Tahoma,Arial,sans-serif
+ margin:0;
+ min-height:100vh;
+ padding:20px;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ background:radial-gradient(circle at top,#26365e,#090e1d 70%);
+ color:white;
+ font-family:Tahoma,Arial,sans-serif;
 }
+
 .card{
- width:100%;max-width:650px;padding:25px;
- background:#151f36;border:1px solid #344565;
- border-radius:24px;box-shadow:0 20px 60px #0008
+ width:100%;
+ max-width:650px;
+ padding:25px;
+ background:#151f36;
+ border:1px solid #344565;
+ border-radius:24px;
+ box-shadow:0 20px 60px #0008;
 }
+
 h1{text-align:center;font-size:32px}
 .sub{text-align:center;color:#aab8d5}
 .status{text-align:center;color:#55dfbd;margin:20px}
-.players{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+
+.players{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:12px;
+}
+
 .player{
- background:#253451;padding:15px;
- border-radius:15px;text-align:center
+ background:#253451;
+ padding:15px;
+ border-radius:15px;
+ text-align:center;
 }
-.score{font-size:30px;color:#ffd166;margin-top:8px}
+
+.score{
+ font-size:30px;
+ color:#ffd166;
+ margin-top:8px;
+}
+
 button{
- width:100%;padding:15px;margin-top:12px;
- border:0;border-radius:12px;background:#765cff;
- color:white;font-size:16px;font-weight:bold;cursor:pointer
+ width:100%;
+ padding:15px;
+ margin-top:12px;
+ border:0;
+ border-radius:12px;
+ background:#765cff;
+ color:white;
+ font-size:16px;
+ font-weight:bold;
+ cursor:pointer;
 }
+
 button:disabled{opacity:.5}
-.answers{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+.answers{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:10px;
+}
+
 .answers button{background:#293c5c}
 .answers button.selected{background:#168d79}
-.question{font-size:21px;line-height:2;margin:20px 0}
-.hidden{display:none}
-.timer{text-align:center;color:#ffd166;font-size:20px}
-.note{font-size:12px;color:#aab8d5;line-height:2;margin-top:20px}
-@media(max-width:450px){.answers{grid-template-columns:1fr}}
+
+.question{
+ font-size:21px;
+ line-height:2;
+ margin:20px 0;
+}
+
+.timer{
+ text-align:center;
+ color:#ffd166;
+ font-size:20px;
+}
+
+.hidden{display:none!important}
+
+.note{
+ font-size:12px;
+ color:#aab8d5;
+ line-height:2;
+ margin-top:20px;
+}
+
+@media(max-width:450px){
+ .answers{grid-template-columns:1fr}
+}
 </style>
 </head>
+
 <body>
+
 <div class="card">
+
 <h1>⚡ نبرد ذهن‌ها 🧠</h1>
 <p class="sub">مسابقه دونفره اطلاعات عمومی</p>
 
-<div class="status" id="status">در حال اتصال...</div>
+<div class="status" id="status">
+در حال اتصال...
+</div>
 
 <div id="lobby">
+
  <div class="players">
-  <div class="player">بازیکن اول<div class="score" id="s1">۰</div><small id="p1">...</small></div>
-  <div class="player">بازیکن دوم<div class="score" id="s2">۰</div><small id="p2">...</small></div>
+
+  <div class="player">
+   بازیکن اول
+   <div class="score" id="s1">۰</div>
+   <small id="p1">در انتظار...</small>
+  </div>
+
+  <div class="player">
+   بازیکن دوم
+   <div class="score" id="s2">۰</div>
+   <small id="p2">در انتظار...</small>
+  </div>
+
  </div>
- <button id="retry">تلاش مجدد برای اتصال</button>
+
+ <button id="retry">اتصال مجدد</button>
+
 </div>
 
 <div id="game" class="hidden">
+
  <p class="timer" id="timer">۱۵ ثانیه</p>
+
  <div class="question" id="question"></div>
+
  <div class="answers" id="answers"></div>
+
  <p id="feedback"></p>
+
 </div>
 
 <div id="result" class="hidden">
+
  <h2 id="winner" style="text-align:center"></h2>
+
  <p id="finalScore" style="text-align:center"></p>
+
  <button onclick="location.reload()">بازی دوباره</button>
+
 </div>
 
 <p class="note">
-هر دو بازیکن باید همین لینک را باز کنند.
+هر دو بازیکن باید دقیقاً همان لینک کامل را باز کنند.
 صفحه را تا پایان مسابقه باز نگه دارید.
 </p>
+
 </div>
 
 <script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
+
 <script>
+
 const questions=[
-["پایتخت ژاپن کدام است؟",["توکیو","سئول","پکن","بانکوک"],0],
-["حاصل ۱۲ ضربدر ۸ چیست؟",["۸۶","۹۶","۱۰۶","۹۲"],1],
-["نماد شیمیایی طلا چیست؟",["Ag","Fe","Au","Cu"],2],
-["بزرگ‌ترین اقیانوس جهان کدام است؟",["اطلس","هند","آرام","منجمد شمالی"],2],
-["محل اصلی تولید ATP در سلول کجاست؟",["هسته","میتوکندری","ریبوزوم","گلژی"],1],
-["عدد اول بعد از ۲۹ چیست؟",["۳۱","۳۳","۳۵","۳۹"],0],
-["واحد نیرو چیست؟",["ژول","وات","نیوتون","پاسکال"],2],
-["بیشترین گاز موجود در هوا چیست؟",["اکسیژن","نیتروژن","آرگون","کربن‌دی‌اکسید"],1]
+
+["پایتخت ژاپن کدام است؟",
+["توکیو","سئول","پکن","بانکوک"],0],
+
+["حاصل ۱۲ ضربدر ۸ چیست؟",
+["۸۶","۹۶","۱۰۶","۹۲"],1],
+
+["نماد شیمیایی طلا چیست؟",
+["Ag","Fe","Au","Cu"],2],
+
+["بزرگ‌ترین اقیانوس جهان کدام است؟",
+["اطلس","هند","آرام","منجمد شمالی"],2],
+
+["محل اصلی تولید ATP در سلول کجاست؟",
+["هسته","میتوکندری","ریبوزوم","گلژی"],1],
+
+["عدد اول بعد از ۲۹ چیست؟",
+["۳۱","۳۳","۳۵","۳۹"],0],
+
+["واحد اندازه‌گیری نیرو چیست؟",
+["ژول","وات","نیوتون","پاسکال"],2],
+
+["بیشترین گاز موجود در هوا چیست؟",
+["اکسیژن","نیتروژن","آرگون","کربن‌دی‌اکسید"],1]
+
 ];
 
 const $=id=>document.getElementById(id);
-const fa=n=>String(n).replace(/\d/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d]);
 
-// شناسه اختصاصی این مسابقه
+const fa=n=>String(n).replace(
+ /\d/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d]
+);
+
+// شناسه اتاق
 if(!location.hash){
  location.hash=crypto.randomUUID().replaceAll("-","");
 }
+
 const room="mindbattle/"+location.hash.slice(1);
+
 const id=Math.random().toString(36).slice(2);
-let client,players=[],slot=-1,state=null,answered=false,tick=null;
+
+let client;
+let players=new Map();
+let slot=-1;
+let state=null;
+let answered=false;
+let timer=null;
+let roundStarted=false;
+
+function status(t){
+ $("status").textContent=t;
+}
 
 function send(type,data={}){
- if(client?.connected)
-  client.publish(room,JSON.stringify({type,id,...data}));
+ if(client && client.connected){
+  client.publish(
+   room,
+   JSON.stringify({
+    type,
+    id,
+    ...data
+   })
+  );
+ }
 }
-function showStatus(t){$("status").textContent=t}
 
+// اتصال به سرویس ارتباطی
 function connect(){
- client=mqtt.connect("wss://broker.hivemq.com:8884/mqtt",{
-  clientId:"mind_"+id,clean:true,reconnectPeriod:3000
- });
+
+ status("در حال اتصال به بازی...");
+
+ client=mqtt.connect(
+  "wss://broker.hivemq.com:8884/mqtt",
+  {
+   clientId:"mind_"+id,
+   clean:true,
+   reconnectPeriod:3000,
+   connectTimeout:15000
+  }
+ );
+
  client.on("connect",()=>{
-  showStatus("متصل شدی؛ منتظر بازیکن دوم...");
-  client.subscribe(room);
-  send("join");
+
+  client.subscribe(room,()=>{
+   status("متصل شدی؛ منتظر بازیکن دوم...");
+
+   // معرفی خودمان به بازیکن دیگر
+   announce();
+
+   // معرفی دوره‌ای برای جلوگیری از گم شدن پیام اولیه
+   setInterval(announce,2000);
+  });
+
  });
+
  client.on("message",(topic,payload)=>{
-  let m;
-  try{m=JSON.parse(payload.toString())}catch{return}
-  if(m.id===id)return;
-  receive(m);
+
+  let message;
+
+  try{
+   message=JSON.parse(payload.toString());
+  }catch(e){
+   return;
+  }
+
+  if(message.id===id)return;
+
+  receive(message);
+
  });
- client.on("error",()=>showStatus("خطا در اتصال؛ دوباره تلاش کن."));
+
+ client.on("reconnect",()=>{
+  status("در حال اتصال مجدد...");
+ });
+
+ client.on("error",()=>{
+  status("خطا در اتصال به سرویس بازی");
+ });
+
 }
 
+function announce(){
+ send("hello");
+}
+
+// دریافت پیام بازیکن دیگر
 function receive(m){
- if(m.type==="join"){
-  if(!players.includes(m.id))players.push(m.id);
-  send("join");
+
+ if(m.type==="hello"){
+
+  players.set(m.id,Date.now());
+
+  send("hello");
+
   choosePlayers();
+
+  // اگر بازی قبلاً شروع شده، وضعیت را برای تازه‌وارد بفرست
+  if(slot===0 && state){
+   send("snapshot",{state});
+  }
+
  }
- if(m.type==="start"&&slot===1){
-  state=m.state;
-  render();
- }
- if(m.type==="answer"&&slot===0&&state){
-  state.answers[m.slot]=m.choice;
-  if(state.answers.every(x=>x!==null))next();
- }
- if(m.type==="update"&&slot===1){
+
+ if(m.type==="snapshot" && slot===1){
   state=m.state;
   if(state.finished)finish();
-  else render();
+  else if(state.started)render();
  }
-}
 
-function choosePlayers(){
- const all=[id,...players].sort();
- if(all.length<2)return;
- slot=all.indexOf(id);
- $("p1").textContent="متصل";
- $("p2").textContent="متصل";
- showStatus("هر دو بازیکن آماده‌اند!");
- if(slot===0&&!state){
-  state={round:0,scores:[0,0],answers:[null,null],finished:false};
-  send("start",{state});
+ if(m.type==="start" && slot===1){
+  state=m.state;
   render();
  }
+
+ if(m.type==="answer" && slot===0){
+
+  if(!state || m.round!==state.round)return;
+
+  if(state.answers[m.slot]!==null)return;
+
+  state.answers[m.slot]=m.choice;
+
+  if(state.answers.every(x=>x!==null)){
+   nextRound();
+  }
+
+ }
+
+ if(m.type==="update" && slot===1){
+
+  state=m.state;
+
+  if(state.finished){
+   finish();
+  }else{
+   render();
+  }
+
+ }
+
 }
 
+// تعیین جایگاه بازیکنان
+function choosePlayers(){
+
+ const active=[id,...players.keys()].sort();
+
+ $("p1").textContent=active.length>=1?"متصل":"در انتظار...";
+ $("p2").textContent=active.length>=2?"متصل":"در انتظار...";
+
+ if(active.length<2){
+  status("منتظر ورود بازیکن دوم...");
+  return;
+ }
+
+ slot=active.indexOf(id);
+
+ status("هر دو بازیکن متصل شدند!");
+
+ // فقط بازیکن اول بازی را شروع می‌کند
+ if(slot===0 && !roundStarted){
+
+  roundStarted=true;
+
+  state={
+   started:true,
+   round:0,
+   scores:[0,0],
+   answers:[null,null],
+   finished:false
+  };
+
+  send("start",{state});
+
+  render();
+
+ }
+
+}
+
+// امتیازها
 function updateScores(){
+
  $("s1").textContent=fa(state.scores[0]);
  $("s2").textContent=fa(state.scores[1]);
+
 }
 
+// نمایش سؤال
 function render(){
- if(state.finished)return finish();
+
+ if(!state || state.finished){
+  finish();
+  return;
+ }
+
+ clearInterval(timer);
+
+ answered=false;
+
  $("lobby").classList.add("hidden");
  $("result").classList.add("hidden");
  $("game").classList.remove("hidden");
- answered=false;
+
  const q=questions[state.round];
+
  $("question").textContent=
   "سؤال "+fa(state.round+1)+": "+q[0];
+
  $("feedback").textContent="";
+
  const box=$("answers");
+
  box.innerHTML="";
- q[1].forEach((a,i)=>{
+
+ q[1].forEach((answer,index)=>{
+
   const b=document.createElement("button");
-  b.textContent=a;
-  b.onclick=()=>answer(i,b);
+
+  b.textContent=answer;
+
+  b.onclick=()=>submitAnswer(index,b);
+
   box.appendChild(b);
+
  });
+
  updateScores();
+
  startTimer();
+
 }
 
-function answer(i,b){
+// ثبت پاسخ
+function submitAnswer(choice,button){
+
  if(answered)return;
+
  answered=true;
- clearInterval(tick);
- [...$("answers").children].forEach(x=>x.disabled=true);
- b.classList.add("selected");
- $("feedback").textContent="پاسخ ثبت شد؛ منتظر حریف...";
- send("answer",{slot,choice:i});
- if(slot===0){
-  state.answers[0]=i;
-  if(state.answers.every(x=>x!==null))next();
- }
-}
 
-function startTimer(){
- let time=15;
- $("timer").textContent=fa(time)+" ثانیه";
- tick=setInterval(()=>{
-  time--;
-  $("timer").textContent=fa(Math.max(0,time))+" ثانیه";
-  if(time<=0){
-   clearInterval(tick);
-   if(!answered){
-    answered=true;
-    [...$("answers").children].forEach(x=>x.disabled=true);
-    send("answer",{slot,choice:-1});
-    if(slot===0){
-     state.answers[0]=-1;
-     if(state.answers.every(x=>x!==null))next();
-    }
-   }
-  }
- },1000);
-}
+ clearInterval(timer);
 
-function next(){
- if(slot!==0)return;
- const correct=questions[state.round][2];
- state.answers.forEach((v,i)=>{
-  if(v===correct)state.scores[i]++;
+ [...$("answers").children].forEach(b=>{
+  b.disabled=true;
  });
- state.round++;
- state.answers=[null,null];
- if(state.round>=questions.length)state.finished=true;
- send("update",{state});
- if(state.finished)finish();
- else render();
+
+ button.classList.add("selected");
+
+ $("feedback").textContent=
+  "پاسخ ثبت شد؛ منتظر حریف...";
+
+ send("answer",{
+  slot,
+  choice,
+  round:state.round
+ });
+
+ if(slot===0){
+
+  state.answers[0]=choice;
+
+  if(state.answers.every(x=>x!==null)){
+   nextRound();
+  }
+
+ }
+
 }
 
+// زمان‌سنج
+function startTimer(){
+
+ let seconds=15;
+
+ $("timer").textContent=fa(seconds)+" ثانیه";
+
+ timer=setInterval(()=>{
+
+  seconds--;
+
+  $("timer").textContent=
+   fa(Math.max(0,seconds))+" ثانیه";
+
+  if(seconds<=0){
+
+   clearInterval(timer);
+
+   if(!answered){
+
+    answered=true;
+
+    [...$("answers").children].forEach(b=>{
+     b.disabled=true;
+    });
+
+    $("feedback").textContent="زمان تمام شد!";
+
+    send("answer",{
+     slot,
+     choice:-1,
+     round:state.round
+    });
+
+    if(slot===0){
+
+     state.answers[0]=-1;
+
+     if(state.answers.every(x=>x!==null)){
+      nextRound();
+     }
+
+    }
+
+   }
+
+  }
+
+ },1000);
+
+}
+
+// رفتن به سؤال بعد
+function nextRound(){
+
+ if(slot!==0)return;
+
+ clearInterval(timer);
+
+ const correct=questions[state.round][2];
+
+ state.answers.forEach((answer,index)=>{
+
+  if(answer===correct){
+   state.scores[index]++;
+  }
+
+ });
+
+ state.round++;
+
+ state.answers=[null,null];
+
+ if(state.round>=questions.length){
+  state.finished=true;
+ }
+
+ send("update",{state});
+
+ if(state.finished){
+  finish();
+ }else{
+  render();
+ }
+
+}
+
+// پایان مسابقه
 function finish(){
- clearInterval(tick);
+
+ clearInterval(timer);
+
  $("game").classList.add("hidden");
  $("lobby").classList.add("hidden");
  $("result").classList.remove("hidden");
+
  updateScores();
- const a=state.scores[0],b=state.scores[1];
+
+ const a=state.scores[0];
+ const b=state.scores[1];
+
  $("winner").textContent=
-  a===b?"🏆 مسابقه مساوی شد!":
-  a>b?"🏆 بازیکن اول برنده شد!":"🏆 بازیکن دوم برنده شد!";
+  a===b
+  ?"🏆 مسابقه مساوی شد!"
+  :a>b
+  ?"🏆 بازیکن اول برنده شد!"
+  :"🏆 بازیکن دوم برنده شد!";
+
  $("finalScore").textContent=
-  "بازیکن اول: "+fa(a)+" | بازیکن دوم: "+fa(b);
+  "بازیکن اول: "+fa(a)+
+  " | بازیکن دوم: "+fa(b);
+
 }
 
+// تلاش مجدد
 $("retry").onclick=()=>{
- if(client)client.end(true);
- players=[];state=null;slot=-1;connect();
+
+ if(client){
+  client.end(true);
+ }
+
+ clearInterval(timer);
+
+ players.clear();
+ state=null;
+ slot=-1;
+ roundStarted=false;
+
+ connect();
+
 };
 
 connect();
+
 </script>
+
 </body>
 </html>
