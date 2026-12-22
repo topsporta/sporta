@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Creative World</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap');
+:root{--bg:#0b1222;--panel:#111d33;--panel2:#172641;--line:#263957;--text:#eaf1ff;--muted:#91a4c4;--blue:#77b7ff;--accent:#8d9dff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -20%,#1c3154 0,#0b1222 50%);color:var(--text);font-family:Vazirmatn,Tahoma,sans-serif;min-height:100vh}
+button,input,textarea,select{font:inherit}button{cursor:pointer;border:1px solid var(--line);background:#1a2a46;color:var(--text);border-radius:11px;padding:9px 12px;transition:.18s}button:hover{border-color:var(--blue);background:#233b60}button.active{background:#315784;border-color:#80bdff;box-shadow:0 0 0 2px #80bdff22}
+.topbar{height:68px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;border-bottom:1px solid #253754;background:#0d1729dd;position:sticky;top:0;z-index:5;backdrop-filter:blur(15px)}
+.brand{display:flex;align-items:center;gap:11px;font-size:19px;font-weight:800;letter-spacing:.3px}.brandmark{width:35px;height:35px;border-radius:12px;background:linear-gradient(135deg,#82c7ff,#8e91ff);display:grid;place-items:center;color:#0c1a31;font-size:20px}
+.top-actions{display:flex;gap:8px;align-items:center}.save-status{font-size:12px;color:#9eb4d5;margin-left:8px}
+.workspace{max-width:1600px;margin:auto;padding:18px;display:grid;grid-template-columns:235px minmax(0,1fr) 260px;gap:15px;min-height:calc(100vh - 68px)}
+.panel{background:linear-gradient(180deg,#14223a,#101b30);border:1px solid var(--line);border-radius:17px;padding:14px;min-width:0;box-shadow:0 12px 35px #0002}
+.panel h3{font-size:13px;color:#b9c9e4;margin:2px 0 13px;font-weight:700}
+.left-panel{display:flex;flex-direction:column;gap:18px}.tool-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.tool{min-height:68px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;font-size:12px;color:#dce8fb}.tool .ico{font-size:20px}.tool small{font-size:10px;color:var(--muted)}
+.group{border-top:1px solid #263957;padding-top:14px}.field{display:flex;flex-direction:column;gap:6px;margin:9px 0;font-size:12px;color:#b5c5df}.field input,.field select,.field textarea{width:100%;border:1px solid #304463;border-radius:9px;background:#0b1629;color:var(--text);padding:8px;outline:none}.field input[type=color]{height:39px;padding:3px}.field input[type=range]{padding:0;accent-color:#83bdff}.field textarea{min-height:130px;resize:vertical;line-height:1.9}
+.center{min-width:0;display:flex;flex-direction:column;gap:12px}.canvas-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.canvas-head strong{font-size:14px}.canvas-head span{font-size:11px;color:var(--muted)}
+.canvas-wrap{background:#09111f;border:1px solid #263957;border-radius:17px;padding:16px;display:flex;align-items:center;justify-content:center;min-height:480px;overflow:auto;position:relative}
+#artboard{width:min(100%,900px);aspect-ratio:16/10;background:#fff;box-shadow:0 15px 50px #0008;position:relative;overflow:hidden;touch-action:none}
+#artboard canvas{display:block;width:100%;height:100%;touch-action:none}
+.hint{font-size:11px;color:#8398b9;text-align:center}
+.right-panel{display:flex;flex-direction:column;gap:16px}.color-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.swatch{width:25px;height:25px;border-radius:50%;border:2px solid #ffffff55;cursor:pointer}.layers{display:flex;flex-direction:column;gap:7px;max-height:210px;overflow:auto}.layer{display:flex;align-items:center;justify-content:space-between;gap:6px;background:#0c172a;border:1px solid #273a58;border-radius:9px;padding:8px;font-size:11px}.layer button{padding:3px 7px;font-size:10px}
+.project-list{display:flex;flex-direction:column;gap:7px}.project-list button{text-align:right;font-size:11px}
+.modal-back{position:fixed;inset:0;background:#030914bb;display:none;align-items:center;justify-content:center;z-index:10;padding:18px}.modal{width:min(600px,100%);background:#14223a;border:1px solid #355078;border-radius:18px;padding:18px}.modal h2{font-size:17px;margin-top:0}.modal textarea{width:100%;min-height:240px;background:#0b1629;color:white;border:1px solid #304463;border-radius:12px;padding:12px;line-height:2}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:10px}
+#imageInput{display:none}.mobile-label{display:none}
+.story-modal{width:min(850px,100%);max-height:92vh;display:flex;flex-direction:column}
+.story-toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.story-font{font-size:12px;color:#b5c5df;display:flex;align-items:center;gap:7px}
+.story-font select{background:#0b1629;color:#fff;border:1px solid #304463;border-radius:8px;padding:7px}
+.story-editor{min-height:320px;max-height:58vh;overflow:auto;background:#fdfdfd;color:#20283a;border-radius:12px;padding:22px;line-height:2;font-size:16px;outline:none;text-align:right}
+.story-editor:empty:before{content:attr(data-placeholder);color:#9aa5b5;pointer-events:none}
+.story-editor img{display:block;max-width:100%;height:auto;max-height:460px;object-fit:contain;margin:14px auto;border-radius:10px}
+.story-editor h2{font-size:1.6em;margin:12px 0}
+.story-editor p{margin:10px 0}
+@media(max-width:680px){.story-editor{min-height:260px;padding:14px}.story-modal{padding:12px}.story-toolbar button{font-size:11px;padding:7px}}
+@media(max-width:1050px){.workspace{grid-template-columns:205px minmax(0,1fr)}.right-panel{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr}.canvas-wrap{min-height:400px}}
+@media(max-width:680px){.topbar{padding:0 12px;height:60px}.brand{font-size:16px}.save-status{display:none}.top-actions button{padding:8px;font-size:11px}.workspace{display:flex;flex-direction:column;padding:10px;gap:10px}.left-panel{order:2}.center{order:1}.right-panel{order:3;display:flex}.canvas-wrap{padding:8px;min-height:260px}.tool-grid{grid-template-columns:repeat(4,1fr)}.tool{min-height:58px;padding:5px 2px}.tool .ico{font-size:17px}.tool span{font-size:10px}.left-panel{gap:12px}.right-panel{gap:12px}.mobile-label{display:inline}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><div class="brandmark">✦</div>Creative World</div>
+  <div class="top-actions"><span class="save-status" id="saveStatus">آماده طراحی</span><button id="newBtn">＋ پروژه جدید</button><button id="saveBtn">ذخیره</button><button id="exportBtn">خروجی PNG</button></div>
+</header>
+<main class="workspace">
+  <aside class="panel left-panel">
+    <section>
+      <h3>ابزارهای خلق</h3>
+      <div class="tool-grid">
+        <button class="tool active" data-tool="select"><span class="ico">↖</span><span>انتخاب</span><small>جابجایی</small></button>
+        <button class="tool" data-tool="pen"><span class="ico">✎</span><span>قلم</span><small>نقاشی آزاد</small></button>
+        <button class="tool" data-tool="eraser"><span class="ico">⌫</span><span>پاک‌کن</span><small>پاک کردن</small></button>
+        <button class="tool" data-tool="text"><span class="ico">T</span><span>متن</span><small>نوشتن روی بوم</small></button>
+        <button class="tool" data-tool="rect"><span class="ico">▭</span><span>مستطیل</span><small>شکل هندسی</small></button>
+        <button class="tool" data-tool="circle"><span class="ico">◯</span><span>دایره</span><small>شکل هندسی</small></button>
+        <button class="tool" id="addImageBtn"><span class="ico">▧</span><span>افزودن عکس</span><small>از دستگاه</small></button>
+        <button class="tool" id="storyBtn"><span class="ico">▤</span><span>نوشتن داستان</span><small>دفتر متن</small></button>
+      </div>
+      <input id="imageInput" type="file" accept="image/*">
+    </section>
+    <section class="group">
+      <h3>تنظیمات ابزار</h3>
+      <label class="field">رنگ
+        <input type="color" id="color" value="#244c83">
+      </label>
+      <label class="field">اندازه قلم / خط
+        <input type="range" id="size" min="1" max="60" value="6">
+      </label>
+      <label class="field">متن جدید
+        <input id="textValue" type="text" placeholder="متنت رو اینجا بنویس...">
+      </label>
+      <label class="field">اندازه نوشته
+        <input type="range" id="fontSize" min="12" max="100" value="34">
+      </label>
+      <button id="addTextBtn" style="width:100%">＋ افزودن نوشته به بوم</button>
+    </section>
+  </aside>
+
+  <section class="center">
+    <div class="canvas-head"><strong>فضای طراحی</strong><span>روی بوم طراحی کن، عکس و متن اضافه کن و ایده‌هات رو بساز.</span></div>
+    <div class="canvas-wrap"><div id="artboard"><canvas id="canvas" width="1200" height="750"></canvas></div></div>
+    <div class="hint">برای نقاشی، ابزار قلم یا پاک‌کن را انتخاب کن. برای جابه‌جایی متن و عکس، ابزار انتخاب را بزن.</div>
+  </section>
+
+  <aside class="panel right-panel">
+    <section>
+      <h3>رنگ‌های سریع</h3>
+      <div class="color-row" id="swatches">
+        <span class="swatch" style="background:#244c83" data-color="#244c83"></span><span class="swatch" style="background:#111827" data-color="#111827"></span><span class="swatch" style="background:#e879a8" data-color="#e879a8"></span><span class="swatch" style="background:#8c79d9" data-color="#8c79d9"></span><span class="swatch" style="background:#54a995" data-color="#54a995"></span><span class="swatch" style="background:#f2b84b" data-color="#f2b84b"></span><span class="swatch" style="background:#ef765e" data-color="#ef765e"></span><span class="swatch" style="background:#ffffff" data-color="#ffffff"></span>
+      </div>
+    </section>
+    <section class="group">
+      <h3>لایه‌ها و عناصر</h3>
+      <div class="layers" id="layers"><div class="hint">هنوز عنصری اضافه نشده است.</div></div>
+      <button id="deleteBtn" style="width:100%;margin-top:9px">حذف عنصر انتخاب‌شده</button>
+    </section>
+    <section class="group">
+      <h3>پروژه‌ها</h3>
+      <div class="project-list" id="projects"><button id="saveProjectBtn">ذخیره پروژه فعلی</button></div>
+      <div class="hint" style="text-align:right;margin-top:8px">پروژه‌ها در همین مرورگر ذخیره می‌شوند.</div>
+    </section>
+  </aside>
+</main>
+
+<div class="modal-back" id="storyModal">
+  <div class="modal story-modal">
+    <h2>دفتر داستان</h2>
+    <div class="story-toolbar">
+      <button id="storyAddImage">＋ افزودن عکس</button>
+      <button id="storyAddHeading">عنوان</button>
+      <button id="storyAddParagraph">پاراگراف جدید</button>
+      <label class="story-font">اندازه متن
+        <select id="storyFontSize"><option value="16px">معمولی</option><option value="20px">بزرگ</option><option value="26px">خیلی بزرگ</option></select>
+      </label>
+      <input id="storyImageInput" type="file" accept="image/*" hidden>
+    </div>
+    <div id="storyEditor" class="story-editor" contenteditable="true" data-placeholder="داستانت رو از اینجا شروع کن... می‌تونی بین نوشته‌هات عکس هم قرار بدی."></div>
+    <div class="modal-actions"><button id="closeStory">بستن</button><button id="downloadStory">دانلود داستان HTML</button><button id="downloadStoryPDF">دریافت داستان PDF</button><button id="saveStory">ذخیره داستان</button></div>
+  </div>
+</div>
+<script>
+const canvas=document.getElementById('canvas'),ctx=canvas.getContext('2d'),board=document.getElementById('artboard');
+const colorEl=document.getElementById('color'),sizeEl=document.getElementById('size'),fontEl=document.getElementById('fontSize'),textEl=document.getElementById('textValue');
+let tool='select',drawing=false,start=null,selected=-1,objects=[],history=[],projectName='طرح بدون عنوان';
+function bg(){ctx.fillStyle='#ffffff';ctx.fillRect(0,0,canvas.width,canvas.height)}
+function snapshot(){history.push(JSON.stringify(objects));if(history.length>30)history.shift()}
+function render(){
+ bg();
+ objects.forEach((o,i)=>{
+  ctx.save();
+  if(o.type==='path'){ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle=o.color;ctx.lineWidth=o.size;ctx.beginPath();o.points.forEach((p,j)=>j?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.stroke()}
+  if(o.type==='rect'||o.type==='circle'){ctx.strokeStyle=o.color;ctx.lineWidth=o.size;ctx.beginPath();if(o.type==='rect')ctx.rect(o.x,o.y,o.w,o.h);else ctx.ellipse(o.x+o.w/2,o.y+o.h/2,Math.abs(o.w/2),Math.abs(o.h/2),0,0,Math.PI*2);ctx.stroke()}
+  if(o.type==='text'){ctx.fillStyle=o.color;ctx.font=`${o.fontSize}px Vazirmatn, Tahoma`;ctx.textBaseline='top';wrapText(ctx,o.text,o.x,o.y,Math.max(180,o.width||500),o.fontSize*1.45)}
+  if(o.type==='image'&&o.img){ctx.drawImage(o.img,o.x,o.y,o.w,o.h)}
+  if(i===selected){let b=bounds(o);ctx.setLineDash([8,5]);ctx.strokeStyle='#1685ff';ctx.lineWidth=2;ctx.strokeRect(b.x-5,b.y-5,b.w+10,b.h+10)}
+  ctx.restore();
+ });updateLayers();
+}
+function wrapText(c,t,x,y,maxW,lineH){let words=t.split(' '),line='',yy=y;for(let n=0;n<words.length;n++){let test=line+words[n]+' ';if(c.measureText(test).width>maxW&&n>0){c.fillText(line,x,yy);line=words[n]+' ';yy+=lineH}else line=test}c.fillText(line,x,yy)}
+function bounds(o){if(o.type==='path'){let xs=o.points.map(p=>p.x),ys=o.points.map(p=>p.y);return{x:Math.min(...xs),y:Math.min(...ys),w:Math.max(20,Math.max(...xs)-Math.min(...xs)),h:Math.max(20,Math.max(...ys)-Math.min(...ys))}}if(o.type==='text')return{x:o.x,y:o.y,w:o.width||250,h:o.fontSize*2};return{x:o.x,y:o.y,w:o.w,h:o.h}}
+function pos(e){let r=canvas.getBoundingClientRect();return{x:(e.clientX-r.left)*canvas.width/r.width,y:(e.clientY-r.top)*canvas.height/r.height}}
+function hit(p){for(let i=objects.length-1;i>=0;i--){let b=bounds(objects[i]);if(p.x>=b.x-8&&p.x<=b.x+b.w+8&&p.y>=b.y-8&&p.y<=b.y+b.h+8)return i}return -1}
+function setTool(t){tool=t;document.querySelectorAll('[data-tool]').forEach(b=>b.classList.toggle('active',b.dataset.tool===t))}
+document.querySelectorAll('[data-tool]').forEach(b=>b.onclick=()=>setTool(b.dataset.tool));
+canvas.addEventListener('pointerdown',e=>{let p=pos(e);canvas.setPointerCapture(e.pointerId);start=p;
+ if(tool==='pen'||tool==='eraser'){snapshot();drawing=true;objects.push({type:'path',color:tool==='eraser'?'#ffffff':colorEl.value,size:tool==='eraser'?Math.max(12,+sizeEl.value*3):+sizeEl.value,points:[p]});selected=objects.length-1}
+ else if(tool==='rect'||tool==='circle'){snapshot();drawing=true;let o={type:tool,x:p.x,y:p.y,w:0,h:0,color:colorEl.value,size:+sizeEl.value};objects.push(o);selected=objects.length-1}
+ else if(tool==='select'){selected=hit(p);if(selected>=0){snapshot();let b=bounds(objects[selected]);startOffset={x:p.x-b.x,y:p.y-b.y}}render()}
+ else if(tool==='text'){addTextAt(p.x,p.y)}
+ render();
+});
+let startOffset=null;
+canvas.addEventListener('pointermove',e=>{if(!start)return;let p=pos(e);
+ if(drawing){let o=objects[selected];if(o.type==='path')o.points.push(p);else{o.w=p.x-start.x;o.h=p.y-start.y}render()}
+ else if(tool==='select'&&selected>=0&&e.buttons){let o=objects[selected];let b=bounds(o),dx=p.x-start.x,dy=p.y-start.y;if(o.type==='path')o.points.forEach(pt=>{pt.x+=dx;pt.y+=dy});else{o.x+=dx;o.y+=dy}start=p;render()}
+});
+canvas.addEventListener('pointerup',()=>{drawing=false;start=null;startOffset=null;});
+function addTextAt(x=100,y=100){let t=textEl.value.trim();if(!t){alert('اول متن موردنظرت رو بنویس.');return}snapshot();objects.push({type:'text',text:t,x,y,color:colorEl.value,fontSize:+fontEl.value,width:500});selected=objects.length-1;setTool('select');render()}
+document.getElementById('addTextBtn').onclick=()=>addTextAt(100,100);
+document.getElementById('addImageBtn').onclick=()=>document.getElementById('imageInput').click();
+document.getElementById('imageInput').onchange=e=>{let f=e.target.files[0];if(!f)return;let reader=new FileReader();reader.onload=ev=>{let img=new Image();img.onload=()=>{snapshot();let ratio=Math.min(500/img.width,400/img.height,1);objects.push({type:'image',img,src:ev.target.result,x:100,y:100,w:img.width*ratio,h:img.height*ratio});selected=objects.length-1;setTool('select');render()};img.src=ev.target.result};reader.readAsDataURL(f);e.target.value=''};
+document.getElementById('swatches').onclick=e=>{let s=e.target.closest('.swatch');if(s)colorEl.value=s.dataset.color};
+document.getElementById('deleteBtn').onclick=()=>{if(selected<0)return;snapshot();objects.splice(selected,1);selected=-1;render()};
+function updateLayers(){let el=document.getElementById('layers');if(!objects.length){el.innerHTML='<div class="hint">هنوز عنصری اضافه نشده است.</div>';return}el.innerHTML='';objects.forEach((o,i)=>{let d=document.createElement('div');d.className='layer';let label=o.type==='text'?'متن: '+o.text.slice(0,14):o.type==='image'?'تصویر':o.type==='path'?'نقاشی':o.type==='rect'?'مستطیل':'دایره';d.innerHTML=`<span>${label}</span><button>انتخاب</button>`;d.querySelector('button').onclick=()=>{selected=i;setTool('select');render()};el.appendChild(d)})}
+const storyEditor=document.getElementById('storyEditor');
+let savedStoryHTML='';
+document.getElementById('storyBtn').onclick=()=>{document.getElementById('storyModal').style.display='flex';if(!storyEditor.innerHTML.trim()&&savedStoryHTML)storyEditor.innerHTML=savedStoryHTML};
+document.getElementById('closeStory').onclick=()=>{savedStoryHTML=storyEditor.innerHTML;document.getElementById('storyModal').style.display='none'};
+document.getElementById('storyAddImage').onclick=()=>document.getElementById('storyImageInput').click();
+document.getElementById('storyImageInput').onchange=e=>{
+ const file=e.target.files[0];if(!file)return;
+ const reader=new FileReader();
+ reader.onload=ev=>{
+  storyEditor.focus();
+  const img=document.createElement('img');img.src=ev.target.result;img.alt='تصویر داستان';
+  const sel=window.getSelection();
+  if(sel&&sel.rangeCount){const range=sel.getRangeAt(0);range.insertNode(img);range.setStartAfter(img);range.collapse(true);sel.removeAllRanges();sel.addRange(range)}
+  else storyEditor.appendChild(img);
+  storyEditor.appendChild(document.createElement('p'));
+ };
+ reader.readAsDataURL(file);e.target.value='';
+};
+document.getElementById('storyAddHeading').onclick=()=>{
+ storyEditor.focus();document.execCommand('formatBlock',false,'h2');
+};
+document.getElementById('storyAddParagraph').onclick=()=>{
+ storyEditor.focus();document.execCommand('formatBlock',false,'p');
+};
+document.getElementById('storyFontSize').onchange=e=>{
+ storyEditor.focus();document.execCommand('fontSize',false,'7');
+ const fonts=storyEditor.querySelectorAll('font[size="7"]');fonts.forEach(f=>{f.removeAttribute('size');f.style.fontSize=e.target.value});
+};
+function saveStory(){
+ savedStoryHTML=storyEditor.innerHTML;
+ localStorage.setItem('cw_story_'+projectName,savedStoryHTML);
+ document.getElementById('saveStatus').textContent='داستان ذخیره شد ✓';
+}
+document.getElementById('saveStory').onclick=saveStory;
+document.getElementById('downloadStory').onclick=()=>{
+ const content='<!DOCTYPE html><html lang="fa" dir="rtl"><meta charset="UTF-8"><title>داستان من</title><style>body{font-family:Tahoma,Vazirmatn,sans-serif;max-width:850px;margin:35px auto;padding:20px;line-height:2;color:#26344a}img{display:block;max-width:100%;height:auto;margin:18px auto;border-radius:10px}</style><body>'+storyEditor.innerHTML+'</body></html>';
+ const blob=new Blob([content],{type:'text/html;charset=utf-8'}),a=document.createElement('a');
+ a.href=URL.createObjectURL(blob);a.download='my-story.html';a.click();URL.revokeObjectURL(a.href);
+};
+document.getElementById('downloadStoryPDF').onclick=()=>{
+ const printWindow=window.open('','_blank');
+ if(!printWindow){alert('مرورگر اجازه باز شدن پنجره چاپ را نداد. اجازه Pop-up را برای این سایت فعال کن و دوباره بزن.');return;}
+ const safeTitle='داستان من';
+ printWindow.document.open();
+ printWindow.document.write('<!DOCTYPE html><html lang="fa" dir="rtl"><head><meta charset="UTF-8"><title>'+safeTitle+'</title><style>@page{size:A4;margin:18mm}*{box-sizing:border-box}body{font-family:Tahoma,Arial,sans-serif;direction:rtl;text-align:right;line-height:2;color:#26344a;font-size:14px;overflow-wrap:anywhere}h1,h2,h3{break-after:avoid}p{orphans:3;widows:3}img{display:block;max-width:100%;height:auto;object-fit:contain;margin:16px auto;break-inside:avoid} </style></head><body>'+storyEditor.innerHTML+'</body></html>');
+ printWindow.document.close();
+ printWindow.onload=()=>{printWindow.focus();setTimeout(()=>printWindow.print(),400)};
+};
+function serializable(){return objects.map(o=>{let c={...o};delete c.img;return c})}
+function save(){saveStory();let data={name:projectName,objects:serializable(),story:storyEditor.innerHTML};let key='cw_'+projectName;localStorage.setItem(key,JSON.stringify(data));document.getElementById('saveStatus').textContent='ذخیره شد ✓';refreshProjects()}
+document.getElementById('saveBtn').onclick=save;document.getElementById('saveProjectBtn').onclick=()=>{let n=prompt('اسم پروژه را وارد کن:',projectName);if(n){projectName=n;save()}};
+function refreshProjects(){let el=document.getElementById('projects');el.innerHTML='';let keys=Object.keys(localStorage).filter(k=>k.startsWith('cw_'));keys.forEach(k=>{let b=document.createElement('button');b.textContent=k.slice(3);b.onclick=()=>loadProject(k);el.appendChild(b)});if(!keys.length)el.innerHTML='<span class="hint">هنوز پروژه‌ای ذخیره نشده.</span>'}
+function loadProject(k){let d=JSON.parse(localStorage.getItem(k));projectName=d.name;objects=[];d.objects.forEach(o=>{if(o.type==='image'&&o.src){let img=new Image();img.onload=()=>{objects.push({...o,img});render()};img.src=o.src}else objects.push(o)});storyEditor.innerHTML=d.story||'';savedStoryHTML=d.story||'';selected=-1;render()}
+document.getElementById('newBtn').onclick=()=>{if(objects.length&&!confirm('پروژه فعلی پاک شود و طرح تازه‌ای شروع کنی؟'))return;objects=[];selected=-1;projectName='طرح بدون عنوان';history=[];render();document.getElementById('saveStatus').textContent='پروژه تازه'};
+document.getElementById('exportBtn').onclick=()=>{render();let a=document.createElement('a');a.download='creative-world.png';a.href=canvas.toDataURL('image/png');a.click()};
+bg();render();refreshProjects();
+</script>
+</body>
+</html>
